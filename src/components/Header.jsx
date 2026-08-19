@@ -40,9 +40,9 @@ export default function Header() {
             <a href="#about" onClick={closeMenu}>About Us</a>
           </nav>
 
-          <a href="#contact" className="contact-btn" onClick={closeMenu}>
+          <Link to="/contact" className="contact-btn" onClick={closeMenu}>
             Contact Us <span className="arrow">↗</span>
-          </a>
+          </Link>
         </div>
       </div>
     </header>
