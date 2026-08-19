@@ -1,0 +1,140 @@
+.site-footer {
+  width: 100%;
+  background: #3A4032;
+  color: #F1EEE6;
+  padding: 64px 32px 0;
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 48px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.footer-logo svg {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.footer-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #D8CBAE;
+}
+
+.footer-tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #C9C6BC;
+  line-height: 1.7;
+  max-width: 320px;
+}
+
+.footer-links,
+.footer-contact,
+.footer-social {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-links h4,
+.footer-contact h4,
+.footer-social h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 18px;
+}
+
+.footer-links a,
+.footer-contact p {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #C9C6BC;
+  text-decoration: none;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.footer-links a:hover {
+  color: #D8CBAE;
+}
+
+.social-icons {
+  display: flex;
+  gap: 10px;
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #5A6350;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: #F1EEE6;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.social-icon:hover {
+  background: #D8CBAE;
+  color: #3A4032;
+  border-color: #D8CBAE;
+  transform: translateY(-2px);
+}
+
+.social-icon:hover {
+  background: #D8CBAE;
+  color: #3A4032;
+  border-color: #D8CBAE;
+}
+
+.footer-bottom {
+  border-top: 1px solid #4E5642;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #A9A79C;
+}
+
+@media (max-width: 900px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 48px 20px 0;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+}

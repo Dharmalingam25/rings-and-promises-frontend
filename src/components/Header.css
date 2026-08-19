@@ -1,0 +1,177 @@
+.site-header {
+  width: 100%;
+  background: #FFFFFF;
+  border-bottom: 1px solid #EAE6DD;
+  position: relative;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  z-index: 101;
+}
+
+.logo-emblem {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.logo-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #B08D57;
+  letter-spacing: 0.5px;
+}
+
+.logo-tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  color: #8A7550;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.main-nav {
+  display: flex;
+  gap: 32px;
+}
+
+.main-nav a {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1A1A1A;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  color: #4A5240;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #4A5240;
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.contact-btn:hover,
+.contact-btn:focus-visible {
+  background: #3A4032;
+  transform: translateY(-1px);
+}
+
+.contact-btn .arrow {
+  font-size: 14px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 26px;
+  color: #1A1A1A;
+  cursor: pointer;
+  z-index: 101;
+  padding: 4px;
+  line-height: 0;
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    padding: 16px 20px;
+    position: relative;
+  }
+
+  .logo-tagline {
+    display: none;
+  }
+
+  .logo-title {
+    font-size: 16px;
+  }
+
+  .logo-emblem {
+    width: 40px;
+    height: 40px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .header-right {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 24px 20px 32px;
+    border-bottom: 1px solid #EAE6DD;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.3s ease;
+  }
+
+  .header-right.is-open {
+    max-height: 400px;
+    opacity: 1;
+    padding-top: 24px;
+    padding-bottom: 32px;
+  }
+
+  .main-nav {
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+  }
+
+  .contact-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
