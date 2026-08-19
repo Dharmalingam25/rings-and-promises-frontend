@@ -32,8 +32,8 @@ export default function Footer() {
           <div className="footer-contact">
             <h4>Get in Touch</h4>
             <p>hello@ringsandpromises.com</p>
-            <p>+91 98765 43210</p>
-            <p>Chennai, Tamil Nadu, India</p>
+            <p>+91 86107 35440</p>
+            <p>Tirunelveli, Tamil Nadu, India</p>
           </div>
 
           <div className="footer-social">
