@@ -122,6 +122,18 @@
   font-family: 'Inter', sans-serif;
 }
 
+.form-field input[aria-invalid='true'],
+.form-field select[aria-invalid='true'] {
+  border-color: #B44A3A;
+}
+
+.field-error {
+  color: #8A3A2A;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
 .checkbox-grid {
   display: flex;
   flex-wrap: wrap;
