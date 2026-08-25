@@ -128,10 +128,15 @@
 }
 
 .field-error {
-  color: #8A3A2A;
-  font-family: 'Inter', sans-serif;
+  color: #C0392B;
   font-size: 12px;
-  margin: 6px 0 0;
+  margin-top: 6px;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-field input[aria-invalid="true"],
+.form-field select[aria-invalid="true"] {
+  border-color: #C0392B;
 }
 
 .checkbox-grid {

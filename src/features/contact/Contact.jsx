@@ -24,6 +24,29 @@ const services = [
   "Other",
 ];
 
+function formatPhoneInput(rawValue) {
+  // Strip everything except digits
+  let digits = rawValue.replace(/\D/g, "");
+
+  // Remove a leading "91" if the user typed it as part of the number
+  if (digits.startsWith("91")) {
+    digits = digits.slice(2);
+  }
+
+  // Limit to 10 digits total
+  digits = digits.slice(0, 10);
+
+  let formatted = "+91";
+  if (digits.length > 0) {
+    formatted += " " + digits.slice(0, 5);
+  }
+  if (digits.length > 5) {
+    formatted += " " + digits.slice(5, 10);
+  }
+
+  return formatted;
+}
+
 function validate(values) {
   const errors = {};
   if (!values.fullName.trim()) errors.fullName = "Please enter your full name.";
@@ -31,8 +54,8 @@ function validate(values) {
   else if (!/^\S+@\S+\.\S+$/.test(values.email))
     errors.email = "Please enter a valid email address.";
   if (!values.phone.trim()) errors.phone = "Please enter your phone number.";
-  else if (!/^[+\d][\d\s-]{7,}$/.test(values.phone.trim()))
-    errors.phone = "Please enter a valid phone number.";
+  else if (!/^\+91 \d{5} \d{5}$/.test(values.phone.trim()))
+  errors.phone = "Format must be +91 XXXXX XXXXX (10 digits).";
   if (!values.eventType) errors.eventType = "Please select an event type.";
   return errors;
 }
@@ -112,13 +135,17 @@ export default function Contact() {
             />
           </div>
           <div className="form-row">
-            <Field
+           <Field
               label="Phone Number"
               name="phone"
               type="tel"
               placeholder="+91 00000 00000"
               formik={formik}
               error={fieldError("phone")}
+              onChangeOverride={(e) => {
+                const formatted = formatPhoneInput(e.target.value);
+                formik.setFieldValue("phone", formatted);
+              }}
             />
             <SelectField
               label="Event Type"
@@ -229,7 +256,7 @@ function InfoCard({ Icon, title, text }) {
     </div>
   );
 }
-function Field({ label, name, type = "text", placeholder, formik, error }) {
+function Field({ label, name, type = "text", placeholder, formik, error, onChangeOverride }) {
   return (
     <div className="form-field">
       <label htmlFor={name}>{label}</label>
@@ -238,7 +265,7 @@ function Field({ label, name, type = "text", placeholder, formik, error }) {
         type={type}
         name={name}
         value={formik.values[name]}
-        onChange={formik.handleChange}
+        onChange={onChangeOverride || formik.handleChange}
         onBlur={formik.handleBlur}
         placeholder={placeholder}
         aria-invalid={Boolean(error)}
