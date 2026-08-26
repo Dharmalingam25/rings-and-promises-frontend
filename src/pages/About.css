@@ -169,11 +169,30 @@
     padding: 0 20px 64px;
   }
 
+  .timeline-item {
+    gap: 16px;
+  }
+
+  .timeline-content {
+    padding-bottom: 32px;
+  }
+
+  .timeline-content p {
+    font-size: 14px;
+  }
+
   .about-values {
     padding: 56px 20px;
   }
 
   .values-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .value-card {
+    padding: 28px 20px;
+    border: 1px solid #EAE6DD;
+    background: #FDFBF7;
   }
 }

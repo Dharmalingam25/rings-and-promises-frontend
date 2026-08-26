@@ -9,7 +9,7 @@ export default function Header() {
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header className="site-header">
+    <header className="site-header sticky top-0 bg-white/95 backdrop-blur-md">
       <div className="header-inner">
         <Link to="/" className="logo" onClick={closeMenu}>
           <svg className="logo-emblem" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

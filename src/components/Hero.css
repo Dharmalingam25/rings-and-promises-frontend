@@ -1,7 +1,7 @@
 .hero {
   width: 100%;
   background: #FDFBF7;
-  padding: 80px 32px 0;
+  padding: 40px 32px 0;
   text-align: center;
 }
 
@@ -62,14 +62,21 @@
 
 @media (max-width: 768px) {
   .hero {
-    padding: 56px 20px 0;
+    padding: 40px 20px 0;
   }
 
   .hero-subtext {
+    font-size: 16px;
     padding: 0 12px;
+    margin-bottom: 36px;
   }
 
   .hero-image-frame {
     border-radius: 14px;
+    aspect-ratio: 4 / 5;
+  }
+
+  .hero-image {
+    height: 100%;
   }
 }

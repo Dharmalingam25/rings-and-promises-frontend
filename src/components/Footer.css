@@ -65,7 +65,8 @@
 }
 
 .footer-links a,
-.footer-contact p {
+.footer-contact p,
+.footer-contact a {
   font-family: 'Inter', sans-serif;
   font-size: 14px;
   color: #C9C6BC;
@@ -75,6 +76,11 @@
 }
 
 .footer-links a:hover {
+  color: #D8CBAE;
+}
+
+.footer-contact a:hover,
+.footer-contact a:focus-visible {
   color: #D8CBAE;
 }
 
@@ -136,5 +142,27 @@
 
   .footer-top {
     grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 36px;
+  }
+
+  .footer-tagline {
+    max-width: none;
+  }
+
+  .footer-links a {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    margin-bottom: 4px;
+  }
+
+  .social-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .footer-contact-link {
+    text-decoration: underline;
   }
 }

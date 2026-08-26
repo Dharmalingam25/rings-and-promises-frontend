@@ -25,7 +25,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="hero">
+    <section className="hero relative overflow-hidden">
       <div className="hero-inner">
         <h1 className="hero-title">Rings &amp; Promises</h1>
         <p className="hero-subtext">
@@ -34,7 +34,7 @@ export default function Hero() {
 
         <div
           ref={imageRef}
-          className={`hero-image-frame ${isVisible ? 'is-visible' : ''}`}
+          className={`hero-image-frame shadow-xl ${isVisible ? 'is-visible' : ''}`}
         >
           <img
             src={heroImage}

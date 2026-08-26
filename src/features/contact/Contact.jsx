@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useFormik } from "formik";
+import Select from "react-select";
 import { FiMapPin, FiMail, FiPhone } from "react-icons/fi";
+import planningIllustration from "../../assets/contact-planning-illustration.png";
 import "./Contact.css";
 
 const initialValues = {
@@ -12,7 +14,9 @@ const initialValues = {
   guestCount: "",
   venuePreference: "",
   budgetRange: "",
-  services: [],
+  services: "",
+  otherEventType: "",
+  otherService: "",
   vision: "",
 };
 const services = [
@@ -55,8 +59,34 @@ function validate(values) {
     errors.email = "Please enter a valid email address.";
   if (!values.phone.trim()) errors.phone = "Please enter your phone number.";
   else if (!/^\+91 \d{5} \d{5}$/.test(values.phone.trim()))
-  errors.phone = "Format must be +91 XXXXX XXXXX (10 digits).";
+    errors.phone = "Format must be +91 XXXXX XXXXX (10 digits).";
   if (!values.eventType) errors.eventType = "Please select an event type.";
+  if (!values.eventDate) {
+    errors.eventDate = "Please select your event date.";
+  } else {
+    const selectedDate = new Date(`${values.eventDate}T00:00:00`);
+    const tomorrow = new Date();
+    tomorrow.setHours(0, 0, 0, 0);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const latestEventDate = new Date("2100-12-31T00:00:00");
+    if (selectedDate < tomorrow)
+      errors.eventDate = "Please select a future date.";
+    else if (selectedDate > latestEventDate) {
+      errors.eventDate = "Please select a date no later than 31 December 2100.";
+    }
+  }
+  if (!values.guestCount)
+    errors.guestCount = "Please select an estimated guest count.";
+  if (!values.venuePreference)
+    errors.venuePreference = "Please select a venue preference.";
+  if (!values.budgetRange) errors.budgetRange = "Please select a budget range.";
+  if (values.eventType === "Other" && !values.otherEventType.trim()) {
+    errors.otherEventType = "Please specify the event type.";
+  }
+  if (!values.services) errors.services = "Please select a service.";
+  if (values.services === "Other" && !values.otherService.trim()) {
+    errors.otherService = "Please specify the service.";
+  }
   return errors;
 }
 
@@ -73,11 +103,24 @@ export default function Contact() {
     validate,
     onSubmit: async (values, { resetForm, setSubmitting }) => {
       setStatus("idle");
+      const { otherEventType, otherService, ...formValues } = values;
+      const payload = {
+        ...formValues,
+        eventType:
+          values.eventType === "Other"
+            ? otherEventType.trim()
+            : values.eventType,
+        // The API previously received services as an array; retain that contract
+        // while ensuring a custom service uses the same existing field.
+        services: [
+          values.services === "Other" ? otherService.trim() : values.services,
+        ],
+      };
       try {
         const response = await fetch("http://localhost:8080/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(values),
+          body: JSON.stringify(payload),
         });
         if (!response.ok) throw new Error("Submission failed");
         resetForm();
@@ -90,11 +133,20 @@ export default function Contact() {
     },
   });
   const fieldError = (field) => formik.touched[field] && formik.errors[field];
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const minEventDate = [
+    tomorrow.getFullYear(),
+    String(tomorrow.getMonth() + 1).padStart(2, "0"),
+    String(tomorrow.getDate()).padStart(2, "0"),
+  ].join("-");
 
   return (
-    <section className="contact-page">
-      <div className="contact-inner">
-        <div className="contact-info">
+    <section className="contact-page relative isolate overflow-hidden">
+      <div className="contact-orb contact-orb-one" aria-hidden="true" />
+      <div className="contact-orb contact-orb-two" aria-hidden="true" />
+      <div className="contact-inner relative z-10">
+        <div className="contact-info lg:sticky lg:top-28">
           <h1 className="contact-heading">Let's plan something beautiful.</h1>
           <p className="contact-subtext">
             Tell us a little about your event and we'll get back to you within
@@ -103,17 +155,24 @@ export default function Contact() {
           <InfoCard
             Icon={FiMapPin}
             title="Visit Us"
-            text="Ambattur, Chennai, Tamil Nadu, India"
+            text="Tirunelveli, Tamil Nadu, India"
+            href="https://maps.app.goo.gl/Mx5y81WPpKBbkbtc8?g_st=ic"
           />
           <InfoCard
             Icon={FiMail}
             title="Email Us"
             text="hello@ringsandpromises.com"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@ringsandpromises.com&su=Event%20Enquiry"
           />
-          <InfoCard Icon={FiPhone} title="Call Us" text="+91 98765 43210" />
+          <InfoCard
+            Icon={FiPhone}
+            title="Call Us"
+            text="+91 98765 43210"
+            href="tel:+918610735440"
+          />
         </div>
         <form
-          className="contact-form"
+          className="contact-form bg-white/90 backdrop-blur-sm"
           onSubmit={formik.handleSubmit}
           noValidate
         >
@@ -135,7 +194,7 @@ export default function Contact() {
             />
           </div>
           <div className="form-row">
-           <Field
+            <Field
               label="Phone Number"
               name="phone"
               type="tel"
@@ -163,18 +222,31 @@ export default function Contact() {
               ]}
             />
           </div>
+          {formik.values.eventType === "Other" && (
+            <Field
+              label="Please specify the event type"
+              name="otherEventType"
+              placeholder="Enter your event type"
+              formik={formik}
+              error={fieldError("otherEventType")}
+              className="other-event-field"
+            />
+          )}
           <div className="form-row">
             <Field
               label="Preferred Event Date"
               name="eventDate"
               type="date"
               formik={formik}
+              min={minEventDate}
+              error={fieldError("eventDate")}
             />
             <SelectField
               label="Estimated Guest Count"
               name="guestCount"
               placeholder="Select range"
               formik={formik}
+              error={fieldError("guestCount")}
               options={["Under 50", "50–100", "100–200", "200–500", "500+"]}
             />
           </div>
@@ -183,6 +255,7 @@ export default function Contact() {
               label="Venue Preference"
               name="venuePreference"
               formik={formik}
+              error={fieldError("venuePreference")}
               options={["Indoor", "Outdoor", "Destination", "Not decided yet"]}
             />
             <SelectField
@@ -190,6 +263,7 @@ export default function Contact() {
               name="budgetRange"
               placeholder="Select range"
               formik={formik}
+              error={fieldError("budgetRange")}
               options={["Under ₹2L", "₹2L – ₹5L", "₹5L – ₹10L", "₹10L+"]}
             />
           </div>
@@ -199,16 +273,30 @@ export default function Contact() {
               {services.map((service) => (
                 <label key={service} className="checkbox-pill">
                   <input
-                    type="checkbox"
+                    type="radio"
                     name="services"
                     value={service}
-                    checked={formik.values.services.includes(service)}
+                    checked={formik.values.services === service}
                     onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
                   />
                   {service}
                 </label>
               ))}
             </div>
+            {formik.values.services === "Other" && (
+              <Field
+                label="Please specify the service"
+                name="otherService"
+                placeholder="Describe the service you need"
+                formik={formik}
+                error={fieldError("otherService")}
+                className="conditional-field"
+              />
+            )}
+            {fieldError("services") && (
+              <p className="field-error">{formik.errors.services}</p>
+            )}
           </div>
           <div className="form-field">
             <label htmlFor="vision">Your Vision (optional)</label>
@@ -245,29 +333,48 @@ export default function Contact() {
   );
 }
 
-function InfoCard({ Icon, title, text }) {
+function InfoCard({ Icon, title, text, href }) {
   return (
     <div className="info-card">
       <Icon className="info-icon" />
       <div>
         <h4>{title}</h4>
-        <p>{text}</p>
+        {href ? (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {text}
+          </a>
+        ) : (
+          <p>{text}</p>
+        )}
       </div>
     </div>
   );
 }
-function Field({ label, name, type = "text", placeholder, formik, error, onChangeOverride }) {
+function Field({
+  label,
+  name,
+  type = "text",
+  placeholder,
+  formik,
+  error,
+  onChangeOverride,
+  min,
+  className = "",
+}) {
   return (
-    <div className="form-field">
+    <div className={`form-field ${className}`.trim()}>
       <label htmlFor={name}>{label}</label>
       <input
         id={name}
+        className="transition duration-200"
         type={type}
         name={name}
         value={formik.values[name]}
         onChange={onChangeOverride || formik.handleChange}
         onBlur={formik.handleBlur}
         placeholder={placeholder}
+        min={min}
+        max={type === "date" ? "2100-12-31" : undefined}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
       />
@@ -290,20 +397,26 @@ function SelectField({
   return (
     <div className="form-field">
       <label htmlFor={name}>{label}</label>
-      <select
-        id={name}
-        name={name}
-        value={formik.values[name]}
-        onChange={formik.handleChange}
-        onBlur={formik.handleBlur}
+      <Select
+        inputId={name}
+        instanceId={name}
+        classNamePrefix="modern-select"
+        className="modern-select"
+        options={options.map((option) => ({ value: option, label: option }))}
+        value={
+          formik.values[name]
+            ? { value: formik.values[name], label: formik.values[name] }
+            : null
+        }
+        onChange={(selectedOption) =>
+          formik.setFieldValue(name, selectedOption?.value ?? "")
+        }
+        onBlur={() => formik.setFieldTouched(name, true)}
+        placeholder={placeholder}
+        isSearchable={false}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
-      >
-        <option value="">{placeholder}</option>
-        {options.map((option) => (
-          <option key={option}>{option}</option>
-        ))}
-      </select>
+      />
       {error && (
         <p id={`${name}-error`} className="field-error">
           {error}

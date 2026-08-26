@@ -170,6 +170,12 @@
     width: 100%;
   }
 
+  .main-nav a {
+    display: block;
+    padding: 4px 0;
+    font-size: 16px;
+  }
+
   .contact-btn {
     width: 100%;
     justify-content: center;

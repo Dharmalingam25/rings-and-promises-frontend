@@ -33,8 +33,8 @@ const milestones = [
 
 export default function About() {
   return (
-    <section className="about-page">
-      <div className="about-hero">
+    <section className="about-page relative overflow-hidden">
+      <div className="about-hero relative z-10">
         <span className="eyebrow">Our Story</span>
         <h1>Celebrations, crafted with heart.</h1>
         <p>
@@ -44,7 +44,7 @@ export default function About() {
         </p>
       </div>
 
-      <div className="about-timeline">
+      <div className="about-timeline relative z-10">
         {milestones.map((m, index) => (
           <div key={m.year} className="timeline-item">
             <div className="timeline-marker">
@@ -59,7 +59,7 @@ export default function About() {
         ))}
       </div>
 
-      <div className="about-values">
+      <div className="about-values relative z-10">
         <div className="values-header">
           <span className="eyebrow">What We Stand For</span>
           <h2>Our Values</h2>
@@ -67,7 +67,7 @@ export default function About() {
 
         <div className="values-grid">
           {values.map(({ icon: Icon, title, description }) => (
-            <div key={title} className="value-card">
+            <div key={title} className="value-card group">
               <Icon className="value-icon" />
               <h4>{title}</h4>
               <p>{description}</p>

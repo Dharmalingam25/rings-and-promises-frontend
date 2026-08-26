@@ -26,7 +26,7 @@ export default function CrackedCode() {
   }
 
   return (
-    <section className="cracked-code">
+    <section className="cracked-code relative overflow-hidden">
       <div className="cracked-code-inner">
         <h2 className="cracked-code-title">We've perfected the art of celebration.</h2>
         <p className="cracked-code-subtext">
@@ -34,7 +34,7 @@ export default function CrackedCode() {
           about your day as you do.
         </p>
 
-        <div className="slideshow-frame">
+        <div className="slideshow-frame shadow-xl">
           {slides.map((src, index) => (
             <img
               key={src}

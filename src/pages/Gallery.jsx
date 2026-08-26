@@ -19,8 +19,8 @@ export default function Gallery() {
   const showNext = () => setActiveIndex((prev) => (prev + 1) % images.length);
 
   return (
-    <section className="gallery-page">
-      <div className="gallery-header">
+    <section className="gallery-page relative overflow-hidden">
+      <div className="gallery-header relative z-10">
         <span className="eyebrow">Our Work</span>
         <h1>Moments We've Captured</h1>
         <p>A glimpse into the celebrations we've had the honor of bringing to life.</p>
@@ -29,12 +29,12 @@ export default function Gallery() {
       {images.length === 0 ? (
         <p className="gallery-empty">Gallery photos coming soon.</p>
       ) : (
-        <div className="gallery-masonry">
+        <div className="gallery-masonry relative z-10">
           {images.map((src, index) => (
             <button
               key={src}
               type="button"
-              className="gallery-item"
+              className="gallery-item group"
               onClick={() => openLightbox(index)}
             >
               <img src={src} alt={`Event highlight ${index + 1}`} loading="lazy" />

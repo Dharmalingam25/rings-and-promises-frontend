@@ -87,7 +87,7 @@ const stats = [
 
 export default function Specialization() {
   return (
-    <section className="specialization-page">
+    <section className="specialization-page relative overflow-hidden">
       <div className="specialization-header">
         <span className="eyebrow">What We Do</span>
         <h1>Our Specializations</h1>
@@ -99,7 +99,7 @@ export default function Specialization() {
 
       <div className="specialization-grid">
         {specializations.map(({ icon: Icon, title, description, size, Art }) => (
-          <div key={title} className={`spec-card spec-${size}`}>
+          <div key={title} className={`spec-card spec-${size} group`}>
             <div className="spec-image-wrap">
               <Art />
               <div className="spec-icon-wrap">
