@@ -35,9 +35,9 @@ export default function Header() {
         <div className={`header-right ${isMenuOpen ? 'is-open' : ''}`}>
           <nav className="main-nav">
             <Link to="/" onClick={closeMenu}>Home</Link>
-            <a href="#specialization" onClick={closeMenu}>Specialization</a>
-            <a href="#gallery" onClick={closeMenu}>Gallery</a>
-            <a href="#about" onClick={closeMenu}>About Us</a>
+            <Link to="/specialization" onClick={closeMenu}>Specialization</Link>
+            <Link to="/gallery" onClick={closeMenu}>Gallery</Link>
+            <Link to="/about" onClick={closeMenu}>About Us</Link>
           </nav>
 
           <Link to="/contact" className="contact-btn" onClick={closeMenu}>

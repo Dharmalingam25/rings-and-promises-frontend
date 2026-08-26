@@ -4,6 +4,9 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Contact from './features/contact/Contact';
 import './App.css';
+import Specialization from './pages/Specialization';
+import Gallery from './pages/Gallery';
+import About from './pages/About';
 
 function App() {
   return (
@@ -13,6 +16,9 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/specialization" element={<Specialization />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/about" element={<About />} />
         </Routes>
         <Footer />
       </div>
